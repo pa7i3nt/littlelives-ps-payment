@@ -12,7 +12,7 @@
     "build": "tsc",
     "watch": "tsc -w",
     "dev": "tsx --env-file=.env ./src/server.ts",
-    "test": "npm run db:seed && c8 npm run test:run",
+    "test": "c8 npm run test:run",
     "test:run": "glob -c \"tsx --test\" \"./test/**/*.ts\"",
     "lint": "eslint --ignore-pattern=dist",
     "lint:fix": "npm run lint -- --fix",
