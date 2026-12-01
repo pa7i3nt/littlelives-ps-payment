@@ -127,7 +127,7 @@ function createRepository (fastify: FastifyInstance) {
       return {
         id: newId(),
         invoiceNumber: newInvoiceNumber(invoiceDate),
-        invoiceDate: invoiceDate.toISOString(),
+        invoiceDate,
         items: totals.items,
         subtotal: totals.subtotal,
         totalAmount: totals.totalAmount,
@@ -141,7 +141,7 @@ function createRepository (fastify: FastifyInstance) {
       return {
         id: row.id,
         invoiceNumber: row.invoice_number,
-        invoiceDate: String(row.invoice_date),
+        invoiceDate: row.invoice_date as Date,
         items: items.map((item) => ({
           id: item.id,
           description: item.description,

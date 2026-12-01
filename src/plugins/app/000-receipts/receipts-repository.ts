@@ -95,7 +95,7 @@ function createRepository (fastify: FastifyInstance) {
         id: newId(),
         paymentId: payment.id,
         receiptNumber: newReceiptNumber(receiptDate),
-        receiptDate: receiptDate.toISOString(),
+        receiptDate,
         totalPaid: fromCents(paidBeforeCents + amountCents),
         remainingBalance: fromCents(outstandingCents),
         items: receiptItems
@@ -107,7 +107,7 @@ function createRepository (fastify: FastifyInstance) {
         id: row.id,
         paymentId: row.payment_id,
         receiptNumber: row.receipt_number,
-        receiptDate: String(row.receipt_date),
+        receiptDate: row.receipt_date as Date,
         totalPaid: fromCents(Number(row.total_paid_cents)),
         remainingBalance: fromCents(Number(row.remaining_balance_cents)),
         items: items.map((item) => ({

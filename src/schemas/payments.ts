@@ -3,7 +3,6 @@ import {
   DateTimeSchema,
   MAX_AMOUNT,
   MoneySchema,
-  StringSchema,
   UuidSchema
 } from './000-common.js'
 import { BillingErrorCodeType } from './errors.js'

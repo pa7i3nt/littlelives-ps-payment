@@ -28,7 +28,7 @@ async function doMigration (): Promise<void> {
     }
 
     const postgrator = new Postgrator({
-      migrationPattern: path.join(migrationDir, '*'),
+      migrationPattern: path.join(migrationDir, '*.do.*.sql'),
       driver: 'mysql',
       database: process.env.MYSQL_DATABASE,
       execQuery: async (query: string): Promise<PostgratorResult> => {
