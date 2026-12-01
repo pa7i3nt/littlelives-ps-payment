@@ -6,12 +6,6 @@ The aim of this repository is to provide a concrete example of a Fastify applica
 
 **Prerequisites:** You need to have Node.js version 22 or higher installed.
 
-## About the Application
-
-This demo is a simple task management API.
-It allows users to create, retrieve, update, and delete tasks.
-Additional features include file uploads, CSV downloads, task assignment, and role-based access control.
-
 ## Getting started
 Install the dependencies:
 ```bash
@@ -21,8 +15,6 @@ npm install
 ### Environment variables
 
 Create a `.env` file based on `.env.example` and update values as needed.
-
-Make sure `COOKIE_SECRET` is set to a secret with at least 32 characters.
 
 ### Database
 
@@ -34,26 +26,6 @@ docker compose up
 To run it in the background:
 ```bash
 docker compose up -d
-```
-
-To create the database, run:
-```bash
-npm run db:create
-```
-
-To create and update the database schema, run the migrations:
-```bash
-npm run db:migrate
-```
-
-To populate the database with initial data, run:
-```bash
-npm run db:seed
-```
-
-To drop the database, run:
-```bash
-npm run db:drop
 ```
 
 ### TypeScript

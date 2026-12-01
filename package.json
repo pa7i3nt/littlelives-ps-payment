@@ -1,7 +1,7 @@
 {
-  "name": "fastify-demo",
+  "name": "payment-demo",
   "version": "0.0.0",
-  "description": "The official Fastify demo!",
+  "description": "The payment system",
   "main": "app.js",
   "type": "module",
   "directories": {
@@ -15,26 +15,11 @@
     "test": "npm run db:seed && c8 npm run test:run",
     "test:run": "glob -c \"tsx --test\" \"./test/**/*.ts\"",
     "lint": "eslint --ignore-pattern=dist",
-    "lint:fix": "npm run lint -- --fix",
-    "db:create": "tsx --env-file=.env ./scripts/create-database.ts",
-    "db:drop": "tsx --env-file=.env ./scripts/drop-database.ts",
-    "db:migrate": "tsx --env-file=.env ./scripts/migrate.ts",
-    "db:seed": "tsx --env-file=.env ./scripts/seed-database.ts"
+    "lint:fix": "npm run lint -- --fix"
   },
   "keywords": [
-    "fastify",
-    "demo"
+    "fastify"
   ],
-  "author": "Michelet Jean <jean.antoine.michelet@gmail.com>",
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/fastify/demo.git"
-  },
-  "homepage": "https://github.com/fastify/demo#readme",
-  "bugs": {
-    "url": "https://github.com/fastify/demo/issues"
-  },
   "dependencies": {
     "@fastify/autoload": "^6.4.0",
     "@fastify/cookie": "^11.1.2",
