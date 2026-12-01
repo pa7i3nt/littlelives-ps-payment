@@ -131,7 +131,7 @@ function createRepository (fastify: FastifyInstance) {
     },
 
     createStream () {
-      return knex.select('*').from('tasks').stream()
+      return knex.select('*').from('receipts').stream()
     }
   }
 }

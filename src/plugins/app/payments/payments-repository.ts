@@ -201,7 +201,7 @@ function createRepository (fastify: FastifyInstance) {
     },
 
     createStream () {
-      return knex.select('*').from('invoices').stream()
+      return knex.select('*').from('payments').stream()
     }
   }
 }
