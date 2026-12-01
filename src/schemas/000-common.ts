@@ -10,7 +10,7 @@ export const StringSchema = Type.String({
   maxLength: 255
 })
 
-export const DateTimeSchema = Type.String({ format: 'date-time' })
+export const DateTimeSchema = Type.Unsafe<Date>({ type: 'string', format: 'date-time' })
 
 export const UuidSchema = Type.String({ format: 'uuid' })
 

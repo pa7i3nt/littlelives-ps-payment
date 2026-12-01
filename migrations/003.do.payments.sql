@@ -7,8 +7,6 @@ CREATE TABLE payments (
   reference_number VARCHAR(32) NOT NULL UNIQUE,
   status VARCHAR(20) NOT NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  -- the same bank transaction cannot be recorded twice
-  UNIQUE (payment_method, external_reference),
   INDEX (invoice_id, payment_date),
   FOREIGN KEY (invoice_id) REFERENCES invoices(id),
   CHECK (amount_cents > 0)

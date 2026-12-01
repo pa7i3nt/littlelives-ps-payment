@@ -28,6 +28,21 @@ To run it in the background:
 docker compose up -d
 ```
 
+To create the database, run:
+```bash
+npm run db:create
+```
+
+To create and update the database schema, run the migrations:
+```bash
+npm run db:migrate
+```
+
+To drop the database, run:
+```bash
+npm run db:drop
+```
+
 ### TypeScript
 To build the project:
 ```bash

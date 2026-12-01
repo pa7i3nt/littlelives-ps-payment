@@ -63,7 +63,7 @@ function createRepository (fastify: FastifyInstance) {
           invoiceId: invoice.id,
           paymentMethod,
           amount: fromCents(amountCents),
-          paymentDate: paymentDate.toISOString(),
+          paymentDate,
           referenceNumber: newPaymentReference(paymentDate),
           status: PaymentStatusEnum.Completed
         }
@@ -98,7 +98,7 @@ function createRepository (fastify: FastifyInstance) {
         invoiceId: row.invoice_id,
         paymentMethod: row.payment_method,
         amount: fromCents(Number(row.amount_cents)),
-        paymentDate: String(row.payment_date),
+        paymentDate: row.payment_date as Date,
         referenceNumber: row.reference_number,
         status: row.status
       }
@@ -119,7 +119,6 @@ function createRepository (fastify: FastifyInstance) {
       invoiceId: string
       amount: number
       paymentMethod: PaymentMethodType
-      externalReference?: string
     }) {
       try {
         return await knex.transaction(async (trx) => {

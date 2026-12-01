@@ -24,7 +24,10 @@ const plugin: FastifyPluginAsyncTypebox = async (fastify) => {
       schema: {
         body: CreateInvoiceSchema,
         response: {
-          201: InvoiceSchema,
+          201: Type.Intersect([
+            InvoiceSchema,
+            Type.Object({ subtotal: Type.Number() })
+          ]),
           400: ErrorSchema
         },
         tags: ['Invoices']
@@ -33,7 +36,7 @@ const plugin: FastifyPluginAsyncTypebox = async (fastify) => {
     async function (request, reply) {
       const { items, taxRate = DEFAULT_TAX_RATE } = request.body
       try {
-        const invoice = await invoicesRepository.createInvoice(items, taxRate)
+        const invoice = await invoicesRepository.create(items, taxRate)
         return reply.code(201).send(invoice)
       } catch (err) {
         return sendBillingError(reply, err)

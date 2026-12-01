@@ -3,7 +3,6 @@ import {
   DateTimeSchema,
   MAX_AMOUNT,
   MoneySchema,
-  StringSchema,
   UuidSchema
 } from './000-common.js'
 import { BillingErrorCodeType } from './errors.js'
@@ -59,8 +58,7 @@ export const PaymentRowSchema = Type.Object({
 export const CreatePaymentSchema = Type.Object(
   {
     amount: Type.Number({ exclusiveMinimum: 0, maximum: MAX_AMOUNT }),
-    paymentMethod: PaymentMethodSchema,
-    externalReference: Type.Optional(StringSchema)
+    paymentMethod: PaymentMethodSchema
   },
   { additionalProperties: false }
 )
