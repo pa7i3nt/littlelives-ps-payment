@@ -1,5 +1,6 @@
 import { FastifyInstance } from 'fastify'
 import fp from 'fastify-plugin'
+import { Knex } from 'knex'
 import {
   applyRate,
   assertValidTaxRate,
@@ -22,7 +23,6 @@ import {
   InvoiceStatusType,
   InvoiceTotals
 } from '../../../schemas/invoices.js'
-import { Knex } from 'knex'
 
 declare module 'fastify' {
   export interface FastifyInstance {
@@ -113,7 +113,7 @@ function createRepository (fastify: FastifyInstance) {
       items: InvoiceItemBody[],
       taxRate: number = DEFAULT_TAX_RATE,
       invoiceDate = new Date()
-    ): Promise<Invoice> {
+    ): Promise<Invoice & { subtotal: number }> {
       if (!Array.isArray(items) || items.length === 0) {
         throw new BillingError(
           BillingErrorCode.InvalidItems,
@@ -129,6 +129,7 @@ function createRepository (fastify: FastifyInstance) {
         invoiceNumber: newInvoiceNumber(invoiceDate),
         invoiceDate: invoiceDate.toISOString(),
         items: totals.items,
+        subtotal: totals.subtotal,
         totalAmount: totals.totalAmount,
         totalTax: totals.totalTax,
         outstandingAmount: totals.totalAmount,

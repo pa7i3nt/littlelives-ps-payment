@@ -119,7 +119,6 @@ function createRepository (fastify: FastifyInstance) {
       invoiceId: string
       amount: number
       paymentMethod: PaymentMethodType
-      externalReference?: string
     }) {
       try {
         return await knex.transaction(async (trx) => {

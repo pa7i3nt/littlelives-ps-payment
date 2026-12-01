@@ -59,8 +59,7 @@ export const PaymentRowSchema = Type.Object({
 export const CreatePaymentSchema = Type.Object(
   {
     amount: Type.Number({ exclusiveMinimum: 0, maximum: MAX_AMOUNT }),
-    paymentMethod: PaymentMethodSchema,
-    externalReference: Type.Optional(StringSchema)
+    paymentMethod: PaymentMethodSchema
   },
   { additionalProperties: false }
 )

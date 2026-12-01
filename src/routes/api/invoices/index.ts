@@ -24,7 +24,10 @@ const plugin: FastifyPluginAsyncTypebox = async (fastify) => {
       schema: {
         body: CreateInvoiceSchema,
         response: {
-          201: InvoiceSchema,
+          201: Type.Intersect([
+            InvoiceSchema,
+            Type.Object({ subtotal: Type.Number() })
+          ]),
           400: ErrorSchema
         },
         tags: ['Invoices']
